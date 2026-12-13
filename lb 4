@@ -1,0 +1,39 @@
+# Лабораторная работа4 - Анализ отзывов (классификация тональности)
+
+
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, classification_report
+
+print("=== Лабораторная 3: Анализ отзывов ===")
+
+reviews = [
+    "Отличный фильм, очень понравился",
+    "Ужасный сервис, больше не приду",
+    "Нормально, ничего особенного",
+    "Супер, рекомендую всем",
+    "Полный провал, разочарован",
+    "Хороший товар, качество на высоте",
+    "Плохо, не стоит своих денег",
+    "Замечательно, буду заказывать ещё"
+]
+labels = [1, 0, 1, 1, 0, 1, 0, 1]  # 1 - положительный, 0 - отрицательный
+
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(reviews)
+
+X_train, X_test, y_train, y_test = train_test_split(X, labels, test_size=0.25, random_state=42)
+
+model = MultinomialNB()
+model.fit(X_train, y_train)
+
+y_pred = model.predict(X_test)
+print("Точность:", round(accuracy_score(y_test, y_pred), 2))
+print("\nОтчёт:\n", classification_report(y_test, y_pred, target_names=['Отрицательный', 'Положительный'], zero_division=0))
+
+new_reviews = ["Очень понравилось", "Ужасно, не рекомендую"]
+new_X = vectorizer.transform(new_reviews)
+preds = model.predict(new_X)
+for rev, pred in zip(new_reviews, preds):
+    print(f"'{rev}' → {'Положительный' if pred == 1 else 'Отрицательный'}")
