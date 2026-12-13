@@ -1,5 +1,5 @@
 # Лабораторная работа 6-7 — Шумы и обработка изображений
-# Сивка Виталий, ОКБИ-305
+
 
 import numpy as np
 from PIL import Image, ImageFilter
