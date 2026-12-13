@@ -1,5 +1,5 @@
-# Лабораторная работа 11 — Объяснимый ИИ (SHAP)
-# Сивка Виталий, ОКБИ-305
+# Лабораторная работа 11 -Объяснимый ИИ (SHAP)
+pip install shap
 
 import numpy as np
 import pandas as pd
