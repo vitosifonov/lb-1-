@@ -1,5 +1,4 @@
 # Лабораторная работа 5 — Вероятностные и обобщённо-регрессионные сети
-# Сивка Виталий, ОКБИ-305
 
 import numpy as np
 from sklearn.neural_network import MLPRegressor
