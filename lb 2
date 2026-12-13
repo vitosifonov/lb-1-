@@ -1,5 +1,5 @@
 # Лабораторная работа 2 — Линейная регрессия и градиентный спуск
-# Сивка Виталий, ОКБИ-305
+
 
 import numpy as np
 from sklearn.linear_model import LinearRegression
